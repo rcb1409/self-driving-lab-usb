@@ -16,14 +16,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Start the Windows launcher and wait for the notebook
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           Start-Process cmd -ArgumentList '/c', 'start_windows.bat > launcher.log 2>&1'
-          foreach ($i in 1..100) {
+          foreach ($i in 1..50) {
             Start-Sleep 3
             try { Invoke-RestMethod http://localhost:8888/api; Write-Host "The notebook server is up"; exit 0 } catch {}
           }

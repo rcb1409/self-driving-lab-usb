@@ -6,8 +6,15 @@ set "PATH=%USERPROFILE%\.local\bin;%PATH%"
 where uv >nul 2>nul
 if not errorlevel 1 goto start
 echo Installing uv (one time)...
+rem Settings left over from a newer PowerShell would break the next line, so clear them.
+set "PSModulePath="
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://astral.sh/uv/install.ps1 | iex"
-if errorlevel 1 goto end
+where uv >nul 2>nul
+if not errorlevel 1 goto start
+echo.
+echo Could not install uv. Check the internet connection and try again,
+echo or see "Without the launcher" in docs\software_setup.md
+goto end
 
 :start
 echo Starting JupyterLab. Your browser will open the notebook.
