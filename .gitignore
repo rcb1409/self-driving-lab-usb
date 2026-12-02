@@ -1,0 +1,12 @@
+# Python and Jupyter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# MicroPython, downloaded by Step 0c of the notebook
+*.uf2
+
+# System files
+.DS_Store
+Thumbs.db

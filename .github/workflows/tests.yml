@@ -1,0 +1,46 @@
+# Runs the checks and the launchers on clean Windows, Mac and Linux machines (no board attached).
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start the Windows launcher and wait for the notebook
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Process cmd -ArgumentList '/c', 'start_windows.bat > launcher.log 2>&1'
+          foreach ($i in 1..100) {
+            Start-Sleep 3
+            try { Invoke-RestMethod http://localhost:8888/api; Write-Host "The notebook server is up"; exit 0 } catch {}
+          }
+          Get-Content launcher.log; exit 1
+
+      - name: Start the Mac and Linux launcher and wait for the notebook
+        if: runner.os != 'Windows'
+        run: |
+          BROWSER=true nohup bash start_mac.command > launcher.log 2>&1 &
+          for i in $(seq 100); do
+            sleep 3
+            curl -sf http://localhost:8888/api && echo " The notebook server is up" && exit 0
+          done
+          cat launcher.log; exit 1
+
+      - name: Run the checks
+        shell: bash
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          uv run --no-project --python ">=3.10" --with-requirements requirements.txt python -m unittest discover tests -v
