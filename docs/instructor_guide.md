@@ -21,8 +21,8 @@ Students need no programming experience. They run cells and change a few numbers
 
 **For the room:**
 
-- [ ] Try one laptop of each kind students will bring. **This has been run on a Mac only, not yet on
-  Windows or Linux.**
+- [ ] Try one laptop of each kind students will bring. The launchers are tested
+  automatically on Windows, Mac and Linux, but **a real board has only been used with a Mac so far.**
 - [ ] Ask students to open the notebook once at home: the first start downloads the packages and can
   take a few minutes.
 - [ ] No internet in the room? Put the MicroPython file in [`firmware/`](../firmware/README.md) too.
