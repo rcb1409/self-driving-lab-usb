@@ -13,7 +13,7 @@ where uv >nul 2>nul
 if not errorlevel 1 goto start
 echo.
 echo Could not install uv. Check the internet connection and try again,
-echo or see "Without the launcher" in docs\software_setup.md
+echo or see "Without the launcher" in docs\setup_guide.md
 goto end
 
 :start
